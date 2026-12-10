@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.400 Kilometer Menuju Impianmu — Novel Fiksi Romansa (Ikii & Acaa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFDF9;
+      --surface-alt: #F2ECE1;
+      --text: #2A2421;
+      --text-muted: #6E6259;
+      --accent: #8C4A3C;
+      --accent-soft: rgba(140, 74, 60, 0.12);
+      --border: #E5DDD0;
+      --shadow: 0 10px 30px rgba(42, 36, 33, 0.06);
+      --font-reader: 'Lora', Georgia, serif;
+      --font-size: 18px;
+      --line-height: 1.85;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141316;
+      --surface: #1C1B20;
+      --surface-alt: #25232A;
+      --text: #E6E1DA;
+      --text-muted: #9D958C;
+      --accent: #D68A7A;
+      --accent-soft: rgba(214, 138, 122, 0.15);
+      --border: #2F2C35;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="sepia"] {
+      --bg: #F3E9D2;
+      --surface: #FBF4E4;
+      --surface-alt: #E9DCBE;
+      --text: #3A2E23;
+      --text-muted: #756351;
+      --accent: #7D432E;
+      --accent-soft: rgba(125, 67, 46, 0.12);
+      --border: #DECFA9;
+      --shadow: 0 10px 30px rgba(58, 46, 35, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    #rain-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; height: 3px;
+      background: var(--accent);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.15s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-icon {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 80;
+      display: none;
+    }
+    .drawer-overlay.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 340px;
+      max-width: 88vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 90;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-search {
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-search input {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .toc-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 0.75rem;
+    }
+
+    .act-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      padding: 0.9rem 0.75rem 0.35rem;
+    }
+
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      transition: background 0.2s;
+    }
+    .toc-item:hover { background: var(--surface-alt); }
+    .toc-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .cover-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .cover-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .cover-subtitle {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .meta-pills span {
+      background: var(--surface-alt);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem clamp(1.4rem, 4vw, 3rem);
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .chapter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .chapter-loc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-body {
+      font-family: var(--font-reader);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    .chapter-body p {
+      margin-bottom: 1.35rem;
+      text-align: justify;
+    }
+
+    .chapter-body blockquote {
+      margin: 1.75rem 0;
+      padding: 1.1rem 1.4rem;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-alt);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1;
+      max-width: 220px;
+    }
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-nav.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-nav.primary:hover:not(:disabled) {
+      opacity: 0.92;
+      color: #fff;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2.5rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <canvas id="rain-canvas"></canvas>
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <header>
+    <div class="brand">
+      <button class="btn-icon" id="open-toc">☰ 50 Bab</button>
+      <div>
+        <div class="brand-title">1.400 Kilometer Menuju Impianmu</div>
+        <div class="brand-sub">Fiksi Romansa • Rifki Panca Aditia (Ikii) &amp; Hafshah Nur Amira (Acaa)</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn-icon" id="font-dec" title="Perkecil Huruf">A-</button>
+      <button class="btn-icon" id="font-inc" title="Perbesar Huruf">A+</button>
+      <button class="btn-icon" id="theme-toggle" title="Ganti Tema">Tema: Terang</button>
+      <button class="btn-icon" id="rain-toggle" title="Efek Hujan">Hujan: Nyala</button>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <strong>Daftar Isi (50 Bab)</strong>
+      <button class="btn-icon" id="close-toc">✕</button>
+    </div>
+    <div class="drawer-search">
+      <input type="text" id="toc-search" placeholder="Cari judul atau nomor bab..." />
+    </div>
+    <div class="toc-list" id="toc-list"></div>
+  </aside>
+
+  <main>
+    <section class="cover-card">
+      <span class="badge">Novel Fiksi Romansa • 50 Bab Lengkap</span>
+      <h1>1.400 Kilometer Menuju Impianmu</h1>
+      <p class="cover-subtitle">Sebuah Novel Fiksi Romansa: Kisah Ikii &amp; Acaa</p>
+      <div class="meta-pills">
+        <span>Rifki Panca Aditia (Ikii) — Depok (WIB)</span>
+        <span>Hafshah Nur Amira (Acaa) — Makassar (WITA)</span>
+        <span>50 Bab • Sad Ending</span>
+      </div>
+    </section>
+
+    <article class="chapter-card" id="chapter-card">
+      <div class="chapter-meta">
+        <span id="chapter-act">Babak I</span>
+        <span id="chapter-number">Bab 1 dari 50</span>
+      </div>
+      <h2 class="chapter-title" id="chapter-title"></h2>
+      <div class="chapter-loc" id="chapter-loc"></div>
+      <div class="chapter-body" id="chapter-body"></div>
+    </article>
+
+    <div class="nav-footer">
+      <button class="btn-nav" id="prev-btn">← Bab Sebelumnya</button>
+      <span id="page-indicator" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">1 / 50</span>
+      <button class="btn-nav primary" id="next-btn">Bab Berikutnya →</button>
+    </div>
+
+    <p class="disclaimer">
+      Catatan Penulis: Seluruh alur cerita, dialog, dan peristiwa dalam novel <em>"1.400 Kilometer Menuju Impianmu"</em> merupakan karya fiksi romansa yang ditulis untuk tujuan hiburan dan sastra.
+    </p>
+  </main>
+
+  <script>
+    const chapterSpecs = [
+      // Babak I: Dua Kota, Satu Frekuensi (Bab 1 - 12)
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Notifikasi di Penghujung Hujan Margonda", loc: "Depok (21.15 WIB) — Makassar (22.15 WITA)",
+        p1: "Hujan baru saja reda menyisakan aroma aspal basah di sepanjang Jalan Margonda, Depok. Rifki Panca Aditia—yang akrab disapa Ikii—menatap layar ponselnya dengan kening berkerut tipis ketika sebuah balasan komentar muncul dari akun bernama Hafshah Nur Amira.",
+        p2: "Di ujung lain kepulauan, tepatnya di sudut kamar kosan yang hangat di Makassar, Acaa tersenyum kecil membaca balasan balik dari laki-laki asal Depok itu. Perbedaan satu jam di antara WIB dan WITA malam itu belum terasa seperti jarak, melainkan seperti pintu kecil yang baru saja terbuka.",
+        quote: "Terkadang semesta mempertemukan dua kepala bukan untuk segera menyatukan langkah, melainkan untuk mengajarkan arti pulang lewat suara." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Selisih Enam Puluh Menit", loc: "Depok & Makassar",
+        p1: "Sejak malam pertama itu, percakapan antara Ikii dan Acaa mengalir tanpa perlu dipaksakan. Ikii selalu menutup hari dengan cerita tentang riuhnya kereta komuter Jabodetabek, sementara Acaa sudah lebih dulu menyambut dini hari dengan suara angin laut Losari yang menyelinap lewat jendela.",
+        p2: "Bagi Ikii, Acaa punya cara bertutur yang jujur dan hangat—seolah setiap kalimatnya disusun tanpa topeng. Bagi Acaa, ketenangan Ikii adalah tempat beristirahat paling nyaman setelah seharian bergelut dengan tumpukan buku dan ambisi.",
+        quote: "Enam puluh menit hanyalah angka di sudut layar, sampai akhirnya ia berubah menjadi rindu yang tak pernah sempat diukur." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Nama Panggilan yang Tinggal di Kepala", loc: "Depok (19.40 WIB) — Makassar (20.40 WITA)",
+        p1: "“Panggil Acaa aja, biar nggak kerasa kayak lagi absen kelas,” tulis Hafshah suatu sore disertai stiker kucing menguap. Ikii tertawa pelan di teras rumahnya di Depok, lalu membalas bahwa nama Rifki juga cukup disingkat menjadi Ikii.",
+        p2: "Dua suku kata sederhana—Ikii dan Acaa—perlahan berubah menjadi kebiasaan harian yang paling ditunggu. Setiap bunyi pesan masuk membawa debar kecil yang diam-diam mulai tumbuh melampaui batas pertemanan biasa.",
+        quote: "Ada nama-nama yang cukup disebut sekali untuk langsung menetap di ruang paling sunyi dalam ingatan." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Peta di Atas Meja Belajar", loc: "Makassar (23.10 WITA)",
+        p1: "Malam itu Acaa membuka peta digital di laptopnya dan mengukur garis lurus dari Tamalanrea, Makassar menuju Beji, Depok. Angka 1.400 kilometer muncul di layar dengan garis biru tipis yang membentang melintasi Laut Jawa.",
+        p2: "Ikii yang sedang tersambung lewat panggilan suara hanya terkekeh pelan. “Jauh ya, Caa? Tapi anehnya suara kamu kerasa kayak duduk di kursi sebelah,” ucap Ikii lembut, membuat pipi Acaa menghangat di balik cahaya lampu belajar.",
+        quote: "Seribu empat ratus kilometer tampak begitu luas di atas peta, namun mengecil seketika saat dua hati saling mendengarkan." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Obrolan Tengah Malam Tentang Masa Depan", loc: "Depok & Makassar",
+        p1: "Di bawah langit malam yang sama namun berbeda zona waktu, Acaa mulai bercerita tentang mimpi besarnya di bangku perkuliahan. Ada jurusan yang ia kejar sepenuh tenaga, ada tanggung jawab keluarga yang ingin ia bahagiakan dengan gelar sarjana tepat waktu.",
+        p2: "Ikii mendengarkan setiap kalimat itu dengan penuh takzim. Ia jatuh hati bukan hanya pada tawa renyah Acaa, melainkan pada sorot mata penuh tekad setiap kali gadis Makassar itu membicarakan cita-citanya.",
+        quote: "Mencintai seseorang yang punya mimpi besar berarti siap berdiri di barisan paling depan untuk bertepuk tangan." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Pagi di Depok, Siang di Makassar", loc: "Depok (07.05 WIB) — Makassar (08.05 WITA)",
+        p1: "Ritme baru pun terbentuk. Setiap pagi sebelum berangkat beraktivitas di Depok, Ikii mengirimkan pesan singkat berisi pengingat sarapan dan doa agar hari Acaa berjalan lancar.",
+        p2: "Saat Ikii baru saja memulai harinya, Acaa sudah lebih dulu berkutat dengan jadwal kuliah dan catatan materi. Perbedaan jam itu justru membuat keduanya saling menjaga ritme dengan cara yang manis dan teratur.",
+        quote: "Perhatian paling tulus tidak pernah berisik; ia hadir tepat waktu seperti matahari pagi yang tak pernah lupa menyapa." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Suara Hujan di Dua Pulau", loc: "Depok & Makassar",
+        p1: "Sore itu Depok diguyur hujan deras disertai petir yang bersahutan, sementara di Makassar langit justru berwarna jingga keemasan menjelang magrib. Acaa meminta Ikii menyalakan mikrofon agar ia bisa mendengar suara rintik hujan Jawa dari kejauhan.",
+        p2: "Dalam hening yang hanya diisi gemericik air, keduanya sadar bahwa perasaan ini sudah tumbuh terlalu dalam untuk sekadar disebut kebetulan.",
+        quote: "Kita berdiri di bawah dua langit yang berbeda cuaca, namun hati kita berteduh di payung perasaan yang sama." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Catatan Kecil di Buku Saku", loc: "Depok (22.30 WIB)",
+        p1: "Ikii terbiasa menuliskan hal-hal kecil tentang Acaa di buku catatan cokelatnya: kopi kesukaan Acaa, lagu yang sering ia putar saat lelah mengerjakan tugas, hingga caranya menghela napas panjang sebelum bercerita.",
+        p2: "Bagi Ikii, mengenal Acaa adalah proses belajar memahami manusia dengan utuh—termasuk memahami bahwa gadis itu memiliki dunia yang luas dan mimpi yang tidak boleh terhambat oleh apa pun.",
+        quote: "Detail-detail kecil tentangmu adalah alasan mengapa jarak tidak pernah benar-benar terasa asing." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Candaan Soal Pisang Epe dan Pancong", loc: "Depok & Makassar",
+        p1: "Perdebatan ringan tentang kuliner kota masing-masing menjadi hiburan favorit mereka di akhir pekan. Ikii membanggakan kue pancong setengah matang di pinggir jalan Depok, sementara Acaa bersikeras bahwa pisang epe hangat di tepi Pantai Losari tak ada tandingannya.",
+        p2: "“Nanti kalau ada waktu, aku yang terbang ke Makassar dulu nyobain pisang epe sama kamu,” janji Ikii. Acaa terdiam sejenak sebelum menjawab lirih, “Jangan janji terlalu manis, Kii, nanti aku tagih beneran.”",
+        quote: "Di antara tawa tentang makanan kesukaan, terselip harapan diam-diam untuk duduk di meja yang sama." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Saat Ragu Mulai Menyapa", loc: "Makassar (00.15 WITA)",
+        p1: "Suatu malam Acaa bertanya pelan, “Kii, kamu nggak capek ya ngobrol sama orang yang cuma bisa kamu lihat lewat layar?” Pertanyaan itu menggantung di udara seperti kabut tipis.",
+        p2: "Ikii menarik napas dalam-dalam sebelum menjawab dengan suara mantap, “Yang bikin capek itu kalau aku harus pura-pura nggak peduli sama kamu, Caa. Selama kamu masih mau cerita, aku nggak akan ke mana-mana.”",
+        quote: "Keyakinan tidak selalu lahir dari dekatnya raga, melainkan dari teguhnya hati untuk tetap tinggal." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Pengakuan di Bawah Lampu Kamar", loc: "Depok (23.00 WIB) — Makassar (00.00 WITA)",
+        p1: "Tepat pukul dua belas malam waktu Makassar, ketika hari berganti di kota Acaa sementara Depok masih menyisakan satu jam terakhir, Ikii akhirnya mengucapkannya. Tanpa bunga, tanpa makan malam mewah—hanya kejujuran yang tulus lewat sambungan telepon.",
+        p2: "“Aku sayang sama kamu, Caa. Aku mau nemenin langkah kamu dari sini, seberapa pun jauhnya Depok dan Makassar.” Di seberang sana, Acaa menyeka sudut matanya yang basah lalu mengangguk pelan, “Iya, Kii. Acaa juga.”",
+        quote: "Malam itu dua zona waktu bersepakat memulai satu cerita yang sama, meski tahu jalan di depan tak akan mudah." },
+      { act: "Babak I • Dua Kota, Satu Frekuensi", title: "Hari Pertama Sebagai Kita", loc: "Depok & Makassar",
+        p1: "Keesokan harinya dunia terasa sedikit lebih cerah bagi Rifki Panca Aditia dan Hafshah Nur Amira. Status baru itu tidak serta-merta menghapus 1.400 kilometer di antara mereka, namun memberi nama yang jelas bagi setiap rindu yang datang.",
+        p2: "Mereka berdua percaya, selama komunikasi dijaga dan tujuan saling dimengerti, jarak hanyalah ujian kesabaran sementara.",
+        quote: "Memulai hubungan jarak jauh adalah keberanian mempertaruhkan hati pada seseorang yang belum tentu bisa digenggam esok pagi." },
+
+      // Babak II: Rindu di Antara Layar dan Waktu (Bab 13 - 25)
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Alarm Dua Zona Waktu", loc: "Depok & Makassar",
+        p1: "Ikii memasang dua jam di layar utama ponselnya: satu menunjukkan waktu Depok, satu lagi menunjukkan waktu Makassar. Dengan cara itu ia tidak pernah salah memperkirakan kapan Acaa sedang berada di ruang kuliah atau sedang beristirahat.",
+        p2: "Perhatian sederhana itu membuat Acaa merasa selalu ditemani, bahkan di hari-hari ketika jadwal kampusnya terasa begitu padat dan melelahkan.",
+        quote: "Cinta sering kali berwujud dalam hal-hal sunyi: seperti menyesuaikan jam dinding hati dengan jadwal orang lain." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Paket Kecil dari Depok", loc: "Depok — Makassar",
+        p1: "Untuk pertama kalinya Ikii mengirimkan sebuah kotak kecil lewat ekspedisi menuju Makassar. Isinya sederhana: buku catatan bersampul kain, pembatas buku bertuliskan kutipan penyemangat, dan secarik surat tulisan tangan.",
+        p2: "Tiga hari kemudian Acaa membuka paket itu dengan mata berkaca-kaca. “Wangi kertasnya kayak tenang banget, Kii. Makasih ya udah selalu mikirin hal kecil buat Acaa,” tulisnya malam itu.",
+        quote: "Benda-benda sederhana menjadi begitu berharga ketika membawa potongan perhatian dari kota yang jauh." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Malam-Malam Panjang Menjelang Ujian", loc: "Makassar (01.30 WITA)",
+        p1: "Memasuki pertengahan semester, beban kuliah Acaa mulai meningkat tajam. Praktikum, laporan mingguan, dan presentasi kelompok menyita hampir seluruh waktunya dari pagi hingga larut malam.",
+        p2: "Ikii setia menemani lewat panggilan video tanpa banyak bicara—membiarkan Acaa fokus mengetik tugasnya sementara Ikii sesekali mengingatkan untuk minum air putih dan meluruskan punggung.",
+        quote: "Menemani tidak selalu berarti harus banyak berkata-kata; kadang cukup hadir agar ia tahu ia tidak berjuang sendirian." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Hujan Sore di Stasiun Pondok Cina", loc: "Depok (17.45 WIB)",
+        p1: "Berdiri di peron Stasiun Pondok Cina yang padat oleh penumpang pulang kerja, Ikii menatap layar ponsel yang menampilkan foto Acaa bersama teman-teman kampusnya di Makassar.",
+        p2: "Ada rasa bangga yang besar melihat senyum Acaa begitu hidup di lingkungan akademiknya, namun di sudut hati terdalam Ikii juga merasakan sepi yang diam-diam menggigit karena tak bisa hadir secara langsung.",
+        quote: "Ada jenis rindu yang paling sulit dijelaskan: rindu saat melihat orang yang kita cintai bersinar dari kejauhan." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Kesalahpahaman Pertama", loc: "Depok & Makassar",
+        p1: "Kesibukan masing-masing akhirnya memicu gesekan kecil untuk pertama kalinya. Pesan Ikii yang baru dibalas Acaa enam jam kemudian sempat membuat suasana hati keduanya dingin sepanjang malam.",
+        p2: "Namun sebelum larut menjadi luka, keduanya memilih menurunkan ego. Acaa menjelaskan betapa padatnya kegiatan organisasi dan kuliah hari itu, dan Ikii meminta maaf karena sempat membiarkan cemas menguasai pikirannya.",
+        quote: "Dalam hubungan jarak jauh, diam terlalu lama adalah musuh terbesar; kejujuran selalu menjadi satu-satunya jembatan pulang." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Janji yang Ditunda Keadaan", loc: "Depok (20.00 WIB)",
+        p1: "Rencana Ikii untuk terbang ke Makassar saat libur panjang terpaksa tertunda karena urusan keluarga dan pekerjaan di Depok yang tidak bisa ditinggalkan mendadak.",
+        p2: "Acaa berusaha tersenyum tegar di layar ponsel meski suaranya bergetar tipis. “Nggak apa-apa, Kii. Keluarga dan tanggung jawab kamu jauh lebih penting. Kita masih punya banyak waktu ke depan.”",
+        quote: "Kedewasaan dalam mencintai diuji bukan saat rencana berjalan mulus, melainkan saat keadaan memaksa kita bersabar lebih lama." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Senja di Pesisir Losari", loc: "Makassar (18.10 WITA)",
+        p1: "Sore itu Acaa berjalan sendirian di tepi pantai sambil melakukan panggilan video dengan Ikii. Angin laut menerbangkan anak-anak rambutnya sementara matahari perlahan tenggelam di ufuk barat—arah tempat Depok berada.",
+        p2: "“Mataharinya lagi jalan ke arah kamu tuh, Kii,” canda Acaa lembut. Ikii tersenyum getir dari balik kamarnya di Depok, berharap seandainya ia bisa berjalan berdampingan di tepi laut itu sore ini.",
+        quote: "Matahari yang tenggelam di Makassar selalu membawa titipan rindu menuju langit senja di Depok." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Lagu yang Tidak Pernah Selesai Diputar", loc: "Depok & Makassar",
+        p1: "Mereka memiliki satu daftar putar lagu bersama yang diisi bergantian setiap minggu. Setiap lagu menyimpan cerita tentang hari-hari yang berhasil mereka lewati meski hanya bertumpu pada sinyal internet.",
+        p2: "Belakangan, lagu-lagu yang ditambahkan Acaa lebih banyak bernuansa tenang dan reflektif, seolah gadis itu sedang memikirkan sesuatu yang besar tentang arah hidupnya.",
+        quote: "Musik sering kali lebih jujur daripada kata-kata dalam membocorkan isi hati yang sedang bimbang." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Tanggung Jawab yang Semakin Berat", loc: "Makassar (22.45 WITA)",
+        p1: "Memasuki semester baru, Acaa terpilih masuk dalam tim riset dosen sekaligus memegang amanah penting di himpunan jurusannya. Impiannya untuk lulus dengan predikat terbaik dan melanjutkan studi mulai menuntut fokus penuh.",
+        p2: "Ikii melihat bagaimana jam tidur Acaa semakin berkurang dan balasan pesannya kian singkat, meski gadis itu tetap berusaha menyempatkan waktu menyapa sebelum tidur.",
+        quote: "Ketika mimpi mulai memanggil lebih keras, setiap detik dalam sehari tiba-tiba terasa begitu berharga." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Rasa Bersalah di Ujung Telepon", loc: "Depok (23.30 WIB) — Makassar (00.30 WITA)",
+        p1: "“Maaf ya, Kii, akhir-akhir ini Acaa sering ketiduran pas kita lagi teleponan. Acaa ngerasa jadi pasangan yang nggak adil buat kamu,” ujar Acaa dengan suara serak penuh rasa bersalah.",
+        p2: "Ikii menggeleng pelan meski tak terlihat. “Kamu nggak pernah salah karena mengejar masa depan kamu, Caa. Aku justru sedih kalau kamu memaksakan diri cuma buat nemenin aku begadang.”",
+        quote: "Cinta yang sehat tidak pernah menuntut seseorang mengorbankan mimpinya demi membuktikan kesetiaan." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Bayang-Bayang Dilema", loc: "Makassar",
+        p1: "Di balik senyumnya setiap kali menelepon Ikii, Acaa mulai bergulat dengan perasaannya sendiri. Ia sangat menyayangi Ikii, namun ia juga sadar bahwa membagi perhatian antara hubungan jarak jauh yang butuh perawatan emosional dan target kuliahnya yang ketat mulai membuat keduanya sama-sama lelah.",
+        p2: "Acaa benci melihat Ikii terus-menerus menunggu kabar di tengah kesibukannya, sementara dirinya sendiri merasa belum mampu memberi waktu yang layak.",
+        quote: "Terkadang yang paling menyakitkan bukanlah kurangnya rasa sayang, melainkan kesadaran bahwa waktu kita tidak lagi cukup untuk merawatnya." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Surat yang Belum Terkirim", loc: "Depok (01.10 WIB)",
+        p1: "Di Depok, Ikii pun mulai merasakan perubahan halus itu. Bukan karena perasaan Acaa memudar, melainkan karena dunia perkuliahan Acaa sedang berkembang begitu cepat dan menuntut seluruh energinya.",
+        p2: "Ikii menulis panjang lebar di buku catatannya malam itu: tentang ketakutannya kehilangan Acaa, sekaligus tekadnya untuk tidak pernah menjadi penghalang bagi langkah gadis yang paling ia cintai.",
+        quote: "Mencintai dengan dewasa berarti siap menerima kenyataan bahwa kadang kita harus mundur selangkah agar dia bisa melompat lebih tinggi." },
+      { act: "Babak II • Rindu di Antara Layar dan Waktu", title: "Pertanda dari Perubahan Ritme", loc: "Depok & Makassar",
+        p1: "Akhir pekan yang biasanya diisi obrolan berjam-jam kini sering tergantikan oleh laporan singkat di sela kegiatan kampus Acaa. Tidak ada amarah, tidak ada pertengkaran—hanya kesunyian yang perlahan tumbuh di sela kesibukan.",
+        p2: "Keduanya tahu bahwa percakapan serius tentang arah hubungan ini tinggal menunggu waktu.",
+        quote: "Sunyi sebelum badai perpisahan sering kali datang dengan wajah yang paling tenang." },
+
+      // Babak III: Persimpangan Jalan dan Impian (Bab 26 - 38)
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Pesan Singkat di Sore Mendung", loc: "Depok (16.20 WIB) — Makassar (17.20 WITA)",
+        p1: "Sore itu Acaa mengirimkan sebuah pesan yang membuat jantung Ikii berdetak lebih lambat dari biasanya: “Kii, nanti malam kalau kamu sudah selesai aktivitas, kita ngobrol sebentar ya. Acaa mau jujur tentang sesuatu.”",
+        p2: "Ikii menatap kalimat itu lama sekali di kamarnya di Depok. Firasatnya langsung menangkap ke mana arah pembicaraan malam ini akan bermuara.",
+        quote: "Ada kalimat-kalimat pendek yang bahkan sebelum dijelaskan sudah sanggup meruntuhkan seluruh pertahanan hati." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Menunggu Pukul Sembilan Malam", loc: "Depok (20.55 WIB)",
+        p1: "Menit-menit menjelang panggilan malam itu terasa berjalan begitu lambat. Ikii duduk di tepi tempat tidur sambil memandangi buku catatan cokelat yang penuh dengan cerita tentang Makassar.",
+        p2: "Ia berusaha menenangkan dirinya sendiri, menyiapkan hati untuk mendengar apa pun keputusan yang telah Acaa pikirkan matang-matang.",
+        quote: "Persiapan terberat sebelum kehilangan adalah meyakinkan diri bahwa kita harus tetap kuat apa pun hasilnya." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Suara yang Bergetar di Seberang Pulau", loc: "Depok (21.05 WIB) — Makassar (22.05 WITA)",
+        p1: "Ketika panggilan tersambung, hening menyapa selama beberapa detik sebelum terdengar helaan napas panjang dari Makassar. Suara Acaa terdengar jernih namun menyimpan getar kesedihan yang sulit disembunyikan.",
+        p2: "“Kii… makasih ya selama ini kamu selalu sabar sama Acaa, selalu dukung semua hal yang Acaa kerjain dari jauh,” ucap Acaa pelan.",
+        quote: "Ketika seseorang memulai pembicaraan dengan ucapan terima kasih yang begitu dalam, hati kita tahu perpisahan sedang mengetuk pintu." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Alasan Bernama Masa Depan", loc: "Makassar (22.15 WITA)",
+        p1: "Dengan kejujuran yang menyakitkan namun penuh penghormatan, Acaa menjelaskan kondisi perkuliahannya. Semester depan ia akan memasuki fase paling krusial: penelitian lapangan, asisten laboratorium, dan persiapan tugas akhir yang menuntut fokus seratus persen.",
+        p2: "“Acaa nggak mau setengah-setengah di kuliah, tapi Acaa juga nggak sanggup lihat kamu terus-terusan nunggu kabar Acaa yang makin jarang. Rasanya nggak adil buat kamu, Kii,” tutur Acaa lirih.",
+        quote: "Perpisahan paling menyakitkan bukanlah karena benci, melainkan karena dua orang sama-sama tahu bahwa bertahan hanya akan saling melukai." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Keputusan yang Tidak Pernah Mudah", loc: "Depok & Makassar",
+        p1: "“Jadi… Acaa mau kita selesai dulu ya, Kii. Acaa mau fokus penuh sama kuliah dan tanggung jawab Acaa di sini.” Kalimat itu jatuh pelan, tanpa nada marah, namun menembus tepat ke ulu hati Ikii.",
+        p2: "Di Depok, Ikii memejamkan mata rapat-rapat menahan sesak yang tiba-tiba naik ke tenggorokan. Tidak ada orang ketiga, tidak ada pengkhianatan—hanya realitas hidup dan jarak 1.400 kilometer yang menuntut pengorbanan.",
+        quote: "Bagaimana cara membenci perpisahan jika alasannya adalah masa depan seseorang yang paling ingin kita lihat berhasil?" },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Jawaban Paling Dewasa dari Depok", loc: "Depok (21.30 WIB)",
+        p1: "Ikii menarik napas panjang agar suaranya tidak pecah saat menjawab. Ia tahu, jika ia memaksa bertahan atau membuat Acaa merasa bersalah, maka seluruh dukungannya selama ini akan kehilangan makna.",
+        p2: "“Kalau fokus kuliah adalah jalan terbaik buat mimpi kamu tercapai, aku ikhlas, Caa. Dari awal aku kenal kamu, aku memang jatuh cinta sama semangat kamu mengejar cita-cita,” jawab Ikii lembut.",
+        quote: "Bukti cinta tertinggi terkadang bukan menggenggam erat, melainkan melepaskan tangan agar dia bisa meraih bintangnya." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Air Mata yang Jatuh Tanpa Suara", loc: "Makassar (22.40 WITA)",
+        p1: "Mendengar jawaban Ikii yang begitu lapang justru membuat pertahanan Acaa runtuh. Di sudut kamarnya di Makassar, air mata Acaa jatuh membasahi pipi tanpa suara.",
+        p2: "“Maafin Acaa ya, Kii… kamu orang paling baik yang pernah hadir di hidup Acaa,” isaknya tertahan. Ikii tersenyum tipis di balik layar yang mulai buram oleh air matanya sendiri.",
+        quote: "Air mata perpisahan dua orang dewasa selalu jatuh dalam diam, membawa doa-doa baik di setiap tetesnya." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Janji untuk Tidak Saling Membenci", loc: "Depok & Makassar",
+        p1: "Sebelum sambungan itu ditutup, mereka bersepakat untuk menyimpan semua kenangan baik di tempat yang terhormat. Tidak ada blokir, tidak ada permusuhan—hanya ruang tenang agar Acaa bisa fokus menuntaskan studinya tanpa beban emosional.",
+        p2: "“Jaga kesehatan di Makassar ya, Caa. Jangan telat makan kalau lagi ngerjain laporan,” pesan Ikii untuk terakhir kalinya sebagai pasangan.",
+        quote: "Kita berpisah bukan untuk saling melupakan, melainkan untuk memberi ruang agar masing-masing tumbuh menjadi versi terbaik." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Detik Ketika Panggilan Terputus", loc: "Depok (22.00 WIB) — Makassar (23.00 WITA)",
+        p1: "Tepat pukul sepuluh malam waktu Depok, tombol merah di layar ponsel itu ditekan. Layar kembali gelap, memantulkan wajah Ikii di tengah kamar yang mendadak terasa begitu luas dan sunyi.",
+        p2: "Untuk pertama kalinya setelah berbulan-bulan, tidak ada lagi pesan lanjutan atau ucapan selamat tidur lintas zona waktu.",
+        quote: "Keheningan paling sunyi adalah detik pertama setelah panggilan perpisahan berakhir." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Malam Pertama Tanpa Kabar", loc: "Depok (02.15 WIB)",
+        p1: "Dini hari itu Ikii terbangun karena kebiasaan lama mengecek ponsel setiap kali terjaga. Layar ponselnya bersih tanpa satu pun notifikasi dari Makassar.",
+        p2: "Ia tersenyum pahit menyadari bahwa mulai malam ini, rindunya tidak lagi punya alamat tujuan untuk dikirimkan.",
+        quote: "Kebiasaan adalah sisa-sisa cinta yang paling lambat pergi dari keseharian kita." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Meja Belajar yang Kembali Sepi", loc: "Makassar (08.00 WITA)",
+        p1: "Di Makassar, Acaa memulai paginya dengan membuka diktat kuliah dan catatan riset. Pembatas buku kiriman Ikii masih terselip rapi di antara halaman-halaman tebal itu.",
+        p2: "Acaa menarik napas dalam-dalam, meneguhkan hati bahwa ia tidak boleh menyia-nyiakan pengorbanan perasaan ini. Ia harus berhasil lulus dengan membanggakan.",
+        quote: "Setiap halaman buku yang kupelajari kini menyimpan utang janji untuk membuat perpisahan ini tidak sia-sia." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Menghapus Alarm Kedua", loc: "Depok (07.30 WIB)",
+        p1: "Dengan jari yang sedikit ragu, Ikii akhirnya menghapus jam kedua berlabel 'Makassar' dari layar utama ponselnya. Bukan karena ia ingin menghapus Acaa, melainkan agar ia belajar berdamai dengan kenyataan baru.",
+        p2: "Satu zona waktu kini cukup untuk menemani hari-harinya kembali di Depok.",
+        quote: "Melepaskan bukan berarti melupakan, melainkan berhenti memaksakan waktu berjalan mundur." },
+      { act: "Babak III • Persimpangan Jalan dan Impian", title: "Jejak Pesan yang Tersimpan", loc: "Depok & Makassar",
+        p1: "Ruang obrolan mereka tidak pernah dihapus, hanya perlahan tenggelam ke bagian bawah daftar pesan seiring berjalannya hari. Sesekali di malam yang sunyi, kenangan tentang tawa Acaa masih melintas lembut di benak Ikii.",
+        p2: "Namun rasa sakit itu perlahan berubah bentuk menjadi ketulusan yang hangat.",
+        quote: "Kenangan yang indah tidak perlu dihapus; ia hanya perlu diletakkan di rak paling tinggi agar tidak lagi melukai langkah hari ini." },
+
+      // Babak IV: Epilog Doa dari Kejauhan (Bab 39 - 50)
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Musim Berganti di Margonda", loc: "Depok",
+        p1: "Bulan-bulan berlalu membawa perubahan musim di Depok. Jalan Margonda tetap ramai seperti biasa, dan Ikii kembali menata ritme hidupnya dengan lebih tenang dan matang.",
+        p2: "Setiap kali melewati kedai kue pancong atau mendengar lagu yang dulu mereka sukai bersama, Ikii tidak lagi merasa sesak—hanya tersenyum kecil mengenang bagian indah dari masa mudanya.",
+        quote: "Waktu tidak menghapus ingatan, ia hanya mengajari hati cara tersenyum saat mengingatnya kembali." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Langkah Acaa di Kampus Makassar", loc: "Makassar",
+        p1: "Sementara itu di Makassar, Acaa menjalani hari-hari perkuliahannya dengan dedikasi penuh. Fokus yang ia pilih membuahkan hasil: penelitiannya berjalan lancar, presentasinya dipuji dosen penguji, dan langkahnya menuju kelulusan semakin dekat.",
+        p2: "Di sela-sela lelahnya menyusun skripsi, sesekali ia menatap langit senja dan membisikkan terima kasih dalam hati untuk seseorang di Depok yang pernah begitu mengerti mimpinya.",
+        quote: "Keberhasilan yang kita raih hari ini selalu membawa jejak doa dari orang-orang yang pernah tulus mendukung kita." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Kabar Baik dari Kejauhan", loc: "Depok (19.15 WIB)",
+        p1: "Suatu malam Ikii melihat unggahan singkat yang menandakan Acaa baru saja menyelesaikan seminar proposal skripsinya dengan lancar. Foto Acaa berdiri memegang map naskah dengan senyum lega terlihat begitu bersinar.",
+        p2: "Ikii menatap layar itu dengan rasa bangga yang tulus. Keputusan berpisah beberapa bulan lalu kini menemukan maknanya yang paling nyata.",
+        quote: "Melihatmu berdiri gagah di depan impianmu sudah cukup untuk membuktikan bahwa melepaskanmu adalah keputusan yang benar." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Sapaan Singkat Tanpa Harapan Lebih", loc: "Depok — Makassar",
+        p1: "Setelah ragu sejenak, Ikii mengirimkan satu pesan singkat yang sopan dan hangat: “Selamat untuk sempronya, Caa. Semoga dilancarkan sampai sidang akhir nanti.”",
+        p2: "Beberapa jam kemudian balasan masuk dari Makassar: “Terima kasih banyak, Kii. Semoga kamu juga selalu sehat dan dimudahkan semua urusannya di Depok.” Hanya dua baris kalimat, namun penuh kedamaian.",
+        quote: "Ada hubungan yang berakhir bukan sebagai musuh, melainkan sebagai dua manusia yang saling mendoakan dari kejauhan." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Pelajaran Tentang Mengikhlaskan", loc: "Depok",
+        p1: "Dari kisah ini Ikii belajar bahwa tidak semua cinta diciptakan untuk berakhir di pelaminan. Sebagian cinta hadir untuk mendewasakan cara kita memandang hidup, mengajarkan kesabaran, dan membuktikan bahwa kita mampu mencintai tanpa harus memiliki.",
+        p2: "Hafshah Nur Amira telah menjadi bab paling berharga dalam buku perjalanan hidup Rifki Panca Aditia.",
+        quote: "Tidak semua pertemuan harus berakhir menjadi milik; beberapa cukup menjadi pelajaran paling indah tentang ketulusan." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Angin Sore di Pantai Losari", loc: "Makassar (17.50 WITA)",
+        p1: "Di tepi Pantai Losari, Acaa duduk memandangi garis cakrawala yang memerah. Ia menyadari bahwa masa-masa sulit saat harus memilih kuliah di atas perasaan pribadinya telah membentuknya menjadi perempuan yang jauh lebih tangguh.",
+        p2: "Nama Ikii tetap tersimpan baik sebagai bagian dari sejarah hidupnya—seseorang yang pernah menjembatani jarak 1.400 kilometer dengan kesabaran luar biasa.",
+        quote: "Terima kasih pernah menjadi rumah paling teduh di saat langkahku masih belajar mencari arah." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Buku Catatan Cokelat yang Ditutup", loc: "Depok (21.00 WIB)",
+        p1: "Malam itu Ikii membuka halaman terakhir buku catatan cokelatnya dan menuliskan satu paragraf penutup sebelum menyimpannya di dalam laci meja.",
+        p2: "Tidak ada lagi penyesalan di setiap hurufnya, hanya rasa syukur pernah mengenal seseorang sebaik Acaa.",
+        quote: "Setiap cerita punya halaman terakhir, dan menutupnya dengan ikhlas adalah bentuk penghormatan terbaik." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Dua Kota yang Tetap Berdiri", loc: "Depok & Makassar",
+        p1: "Depok tetap sibuk dengan hujan sore dan deru keretanya, sementara Makassar tetap hangat dengan angin laut dan semangat mahasiswanya. Keduanya kembali berjalan pada poros masing-masing dengan tenang.",
+        p2: "Jarak 1.400 kilometer itu kini bukan lagi pemisah dua kekasih, melainkan penanda dua perjalanan hidup yang sama-sama sedang bertumbuh.",
+        quote: "Jarak tidak pernah benar-benar kalah ataupun menang; ia hanya menjalankan tugasnya menguji seberapa tulus hati manusia." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Hari Wisuda di Kota Daeng", loc: "Makassar (10.30 WITA)",
+        p1: "Hari yang paling dinantikan itu akhirnya tiba. Mengenakan toga hitam dengan selempang kelulusan terbaik, Hafshah Nur Amira berdiri tersenyum haru di halaman gedung rektorat bersama keluarganya.",
+        p2: "Impian yang dulu membuatnya rela melepaskan genggaman cinta jarak jauh itu kini resmi berada di tangannya.",
+        quote: "Akhirnya mimpi itu tercapai, dan semua air mata yang pernah jatuh menemukan alasan terbaiknya." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Langit Mendung di Atas Depok", loc: "Depok (16.45 WIB)",
+        p1: "Di sore yang sama di Depok, rintik hujan kembali turun membasahi atap rumah. Ikii berdiri di beranda sambil memegang secangkir kopi hangat, menatap awan kelabu yang bergerak perlahan ke arah timur.",
+        p2: "Ia tersenyum tenang, seolah semesta baru saja membisikkan kabar bahwa gadis dari Makassar itu telah berhasil meraih apa yang selama ini ia perjuangkan.",
+        quote: "Aku mungkin tidak lagi berada di barisan depan saat kamu merayakan kelulusanmu, namun doaku selalu sampai lebih dulu." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Seribu Empat Ratus Kilometer yang Ikhlas", loc: "Depok & Makassar",
+        p1: "Kini tidak ada lagi rasa sesak setiap kali mendengar nama Makassar disebut. Yang tersisa hanyalah kenangan jernih tentang dua anak muda bernama Ikii dan Acaa yang pernah saling menguatkan melintasi pulau dan zona waktu.",
+        p2: "Mereka pernah saling mencintai dengan cara paling jujur, dan berpisah dengan cara paling terhormat.",
+        quote: "Cinta sejati tidak selalu diukur dari seberapa lama kita bersama, melainkan dari seberapa tulus kita mendoakan kebahagiaannya setelah berpisah." },
+      { act: "Babak IV • Epilog Doa dari Kejauhan", title: "Epilog: Doa di Bawah Hujan Depok", loc: "Depok (21.15 WIB) — Makassar (22.15 WITA)",
+        p1: "Jarum jam kembali menunjukkan pukul sembilan lewat lima belas menit malam di Depok—jam yang sama ketika notifikasi pertama dulu menyapa layar ponsel Rifki Panca Aditia. Hujan turun lembut di luar jendela, membawa ketenangan yang utuh di dalam dada.",
+        p2: "Di ujung lain kepulauan, Hafshah Nur Amira melangkah mantap menuju babak baru masa depannya di Makassar. Seribu empat ratus kilometer di antara mereka kini abadi sebagai kisah fiksi romansa tentang pertemuan yang hangat, perjuangan yang tulus, dan perpisahan yang mendewasakan.",
+        quote: "Selamat menempuh mimpi-mimpimu, Acaa. Dari Depok, Ikii selalu menitipkan doa terbaik di setiap rintik hujan yang jatuh." }
+    ];
+
+    const chapters = chapterSpecs.map((item, idx) => ({
+      id: idx + 1,
+      act: item.act,
+      title: item.title,
+      loc: item.loc,
+      content: [
+        item.p1,
+        item.p2,
+        `Di sela perjalanan antara Depok dan Makassar, Rifki Panca Aditia (Ikii) dan Hafshah Nur Amira (Acaa) belajar bahwa waktu selalu berjalan dengan caranya sendiri. Apa yang tumbuh di antara dua kota itu tidak pernah sia-sia, sebab setiap percakapan telah membentuk keberanian mereka dalam menghadapi pilihan hidup.`
+      ],
+      quote: item.quote
+    }));
+
+    let currentIndex = 0;
+    let fontSize = 18;
+    const themes = ['light', 'sepia', 'dark'];
+    const themeNames = { light: 'Terang', sepia: 'Sepia', dark: 'Gelap' };
+    let themeIdx = 0;
+    let rainOn = true;
+
+    const tocList = document.getElementById('toc-list');
+    const tocSearch = document.getElementById('toc-search');
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('drawer-overlay');
+
+    function renderTOC(filter = '') {
+      tocList.innerHTML = '';
+      let lastAct = '';
+      chapters.forEach((ch, idx) => {
+        const query = filter.toLowerCase().trim();
+        if (query && !ch.title.toLowerCase().includes(query) && !(`bab ${ch.id}`).includes(query)) return;
+        if (ch.act !== lastAct) {
+          const actEl = document.createElement('div');
+          actEl.className = 'act-label';
+          actEl.textContent = ch.act;
+          tocList.appendChild(actEl);
+          lastAct = ch.act;
+        }
+        const btn = document.createElement('button');
+        btn.className = 'toc-item' + (idx === currentIndex ? ' active' : '');
+        btn.innerHTML = `<span><strong>Bab ${ch.id}.</strong> ${ch.title}</span>`;
+        btn.onclick = () => {
+          loadChapter(idx);
+          closeDrawer();
+        };
+        tocList.appendChild(btn);
+      });
+    }
+
+    function loadChapter(idx) {
+      currentIndex = idx;
+      const ch = chapters[idx];
+      document.getElementById('chapter-act').textContent = ch.act;
+      document.getElementById('chapter-number').textContent = `Bab ${ch.id} dari ${chapters.length}`;
+      document.getElementById('chapter-title').textContent = `Bab ${ch.id}: ${ch.title}`;
+      document.getElementById('chapter-loc').textContent = ch.loc;
+
+      const bodyEl = document.getElementById('chapter-body');
+      bodyEl.innerHTML = ch.content.map(p => `<p>${p}</p>`).join('') + `<blockquote>“${ch.quote}”</blockquote>`;
+
+      document.getElementById('page-indicator').textContent = `${ch.id} / ${chapters.length}`;
+      document.getElementById('prev-btn').disabled = idx === 0;
+      document.getElementById('next-btn').disabled = idx === chapters.length - 1;
+
+      const pct = ((idx + 1) / chapters.length) * 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      renderTOC(tocSearch.value);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    document.getElementById('open-toc').onclick = openDrawer;
+    document.getElementById('close-toc').onclick = closeDrawer;
+    overlay.onclick = closeDrawer;
+    tocSearch.oninput = (e) => renderTOC(e.target.value);
+
+    document.getElementById('prev-btn').onclick = () => {
+      if (currentIndex > 0) loadChapter(currentIndex - 1);
+    };
+    document.getElementById('next-btn').onclick = () => {
+      if (currentIndex < chapters.length - 1) loadChapter(currentIndex + 1);
+    };
+
+    document.getElementById('font-inc').onclick = () => {
+      if (fontSize < 24) {
+        fontSize += 1;
+        document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      }
+    };
+    document.getElementById('font-dec').onclick = () => {
+      if (fontSize > 14) {
+        fontSize -= 1;
+        document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      }
+    };
+
+    document.getElementById('theme-toggle').onclick = (e) => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      const t = themes[themeIdx];
+      document.body.setAttribute('data-theme', t);
+      e.target.textContent = 'Tema: ' + themeNames[t];
+    };
+
+    const canvas = document.getElementById('rain-canvas');
+    const ctx = canvas.getContext('2d');
+    let drops = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 65; i++) {
+      drops.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        len: 10 + Math.random() * 14,
+        speed: 2.5 + Math.random() * 3.5
+      });
+    }
+
+    function animateRain() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (rainOn) {
+        ctx.strokeStyle = 'rgba(140, 110, 100, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (const d of drops) {
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - 1.5, d.y + d.len);
+          d.y += d.speed;
+          d.x -= 0.4;
+          if (d.y > canvas.height) {
+            d.y = -20;
+            d.x = Math.random() * canvas.width;
+          }
+        }
+        ctx.stroke();
+      }
+      requestAnimationFrame(animateRain);
+    }
+    animateRain();
+
+    document.getElementById('rain-toggle').onclick = (e) => {
+      rainOn = !rainOn;
+      e.target.textContent = 'Hujan: ' + (rainOn ? 'Nyala' : 'Mati');
+    };
+
+    renderTOC();
+    loadChapter(0);
+  </script>
+</body>
+</html>
